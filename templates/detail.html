@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}メモ詳細{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/memo-form.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="memo-form-page">
+
+    <div class="memo-form-card">
+
+        <div class="memo-form-header">
+            <div class="memo-title-like">
+
+                <h1>{{ post.title }}</h1>
+
+                <form action="{{ url_for('toggle_memo_like', id=post.id) }}"
+                    method="POST">
+
+                    <button type="submit"
+                            class="like-button {% if post.is_liked %}liked{% endif %}">
+
+                        <span class="like-icon">
+                            {% if post.is_liked %}♥{% else %}♡{% endif %}
+                        </span>
+
+                        <span>いいね</span>
+
+                        <span class="like-count">
+                            {{ post.like_count }}
+                        </span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <p>メモの詳細を確認できます。</p>
+        </div>
+
+        <div class="memo-delete-content">
+
+            <div class="memo-delete-item">
+                <span class="form-label">作成者</span>
+                <div class="memo-delete-value">
+                    {{ post.userid or "不明" }}
+                </div>
+            </div>
+
+            <div class="memo-delete-item">
+                <span class="form-label">作成日時</span>
+                <div class="memo-delete-value">
+                    {{ post.created_at or "日時不明" }}
+                </div>
+            </div>
+
+            <div class="memo-delete-item">
+                <span class="form-label">内容</span>
+                <div class="memo-delete-value memo-detail-body">{{ post.body }}</div>
+            </div>
+        </div>
+        
+        
+        <div class="memo-form-actions">
+            <a href="/" class="btn btn-secondary">一覧に戻る</a>
+
+
+            {% if post.userid == current_user.get_id() %}
+            <a href="/{{ post.id }}/edit" class="btn btn-primary">
+                編集
+            </a>
+            {% endif %}
+
+            {% if post.userid == current_user.get_id() or current_user.get_id() == "admin1" %}
+                <a href="/{{ post.id }}/delete" class="btn btn-danger">
+                    削除
+                </a>
+            {% endif %}
+
+        </div>
+
+        
+        <!-- コメント投稿フォーム -->
+        <div class="comment-section">
+
+            <h3 class="comment-title">コメント</h3>
+
+            <form action="{{ url_for('add_comment', id=post.id) }}"
+                method="POST"
+                class="comment-form">
+
+                <textarea
+                    name="body"
+                    class="comment-input"
+                    placeholder="コメントを入力してください。"
+                    required
+                ></textarea>
+
+                <div class="comment-submit">
+                    <button type="submit" class="btn btn-primary">
+                        コメントを投稿
+                    </button>
+                </div>
+
+            </form>
+
+
+            <!-- コメント一覧 -->
+            <div class="comment-list">
+
+                <div class="comment-count">
+                    コメント {{ comments|length }} 件
+                </div>
+
+                {% if comments|length == 0 %}
+
+                    <div class="comment-empty">
+                        まだコメントはありません。
+
+                    </div>
+
+                {% else %}
+
+                    {% for comment in comments %}
+
+                        <div class="comment-item">
+
+                            <div class="comment-header">
+
+                                <div class="comment-info">
+                                    <span class="comment-author">
+                                        {{ comment.userid }}
+                                    </span>
+
+                                    <span class="comment-date">
+                                        {{ comment.created_at or "日時不明" }}
+                                    </span>
+                                </div>
+
+                                {% if comment.userid == current_user.get_id() %}
+
+                                    <div class="comment-actions">
+
+                                        <button type="button"
+                                                class="comment-edit-btn"
+                                                onclick="toggleCommentEdit({{ comment.id }})">
+                                            編集
+                                        </button>
+
+                                        <form action="{{ url_for('delete_comment', comment_id=comment.id) }}"
+                                            method="POST"
+                                            class="comment-delete-form">
+
+                                            <button type="submit" class="comment-delete-btn">
+                                                削除
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                {% elif current_user.get_id() == "admin1" %}
+
+                                    <form action="{{ url_for('delete_comment', comment_id=comment.id) }}"
+                                        method="POST"
+                                        class="comment-delete-form">
+
+                                        <button type="submit" class="comment-delete-btn">
+                                            削除
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            </div>
+
+                            <!-- 通常表示 -->
+                            <div id="comment-view-{{ comment.id }}">
+                                <div class="comment-body">{{ comment.body }}</div>
+
+                                <div class="comment-like-area">
+
+                                    <form action="{{ url_for('toggle_comment_like', comment_id=comment.id) }}"
+                                        method="POST">
+
+                                        <button type="submit"
+                                                class="like-button {% if comment.is_liked %}liked{% endif %}">
+
+                                            <span class="like-icon">
+                                                {% if comment.is_liked %}
+                                                    ♥
+                                                {% else %}
+                                                    ♡
+                                                {% endif %}
+                                            </span>
+
+                                            <span>いいね</span>
+
+                                            <span class="like-count">
+                                                {{ comment.like_count }}
+                                            </span>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </div>
+
+                            <!-- 編集フォーム -->
+                            {% if comment.userid == current_user.get_id() %}
+
+                                <div id="comment-edit-{{ comment.id }}"
+                                    class="comment-edit-area"
+                                    style="display: none;">
+
+                                    <form action="{{ url_for('edit_comment', comment_id=comment.id) }}"
+                                        method="POST">
+
+                                        <textarea name="body"
+                                                class="comment-input"
+                                                required>{{ comment.body }}</textarea>
+
+                                        <div class="comment-edit-actions">
+
+                                            <button type="submit" class="btn btn-primary">
+                                                更新
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-secondary"
+                                                    onclick="toggleCommentEdit({{ comment.id }})">
+                                                キャンセル
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+                        
+                    {% endfor %}
+
+                {% endif %}
+
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+function toggleCommentEdit(commentId) {
+    const view = document.getElementById(
+        `comment-view-${commentId}`
+    );
+
+    const edit = document.getElementById(
+        `comment-edit-${commentId}`
+    );
+
+    if (edit.style.display === "none") {
+        view.style.display = "none";
+        edit.style.display = "block";
+    } else {
+        view.style.display = "block";
+        edit.style.display = "none";
+    }
+}
+</script>
+{% endblock %}

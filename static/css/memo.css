@@ -1,0 +1,403 @@
+/* ========================================
+Memo App - Main Page
+======================================== */
+
+.memo-page {
+    min-height: 100vh;
+    background-color: #f5f7fb;
+    padding: 30px 20px 60px;
+}
+
+/* Header */
+
+.memo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-width: 0;
+}
+
+.memo-heading h3 {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+.memo-header {
+    max-width: 1000px;
+    margin: 0 auto 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.memo-logo h1 {
+    font-size: 24px;
+    color: #333;
+    margin: 0 0 5px;
+}
+
+.memo-logo span {
+    font-size: 13px;
+    color: #888;
+}
+
+/* Main Container */
+
+.memo-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Page Title */
+
+.memo-title-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.memo-title-area h2 {
+    font-size: 28px;
+    color: #333;
+    margin: 0 0 8px;
+}
+
+.memo-title-area p {
+    font-size: 14px;
+    color: #888;
+    margin: 0;
+}
+
+/* Memo Count */
+
+.memo-count {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+/* Memo List */
+
+.memo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.memo-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 25px;
+
+    padding: 24px 28px;
+
+    background-color: #fff;
+    border: 1px solid #e5e8ef;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.memo-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    transform: translateY(-2px);
+}
+
+.memo-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.memo-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.memo-content .memo-body {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777;
+
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Memo Actions */
+
+.memo-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.memo-actions .btn {
+    min-width: 65px;
+    padding: 9px 14px;
+
+    text-align: center;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.btn-edit {
+    background-color: #edf2ff;
+    color: #4678e8;
+    border: 1px solid #dce5ff;
+}
+
+.btn-edit:hover {
+    background-color: #dce6ff;
+}
+
+
+.btn-delete {
+    background-color: #fff0f0;
+    color: #e05252;
+    border: 1px solid #ffdddd;
+}
+
+.btn-delete:hover {
+    background-color: #ffe0e0;
+}
+
+/* Empty State */
+
+.memo-empty {
+    background-color: #fff;
+    border: 1px solid #e5e8ef;
+    border-radius: 10px;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.memo-empty h3 {
+    font-size: 20px;
+    color: #444;
+    margin: 0 0 12px;
+}
+
+.memo-empty p {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 25px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .memo-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .memo-heading {
+        align-items: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .memo-actions {
+        width: 100%;
+    }
+
+    .memo-actions .btn {
+        flex: 1;
+    }
+}
+
+/* Memo Author */
+.memo-content .memo-author {
+    display: block;
+    flex-shrink: 0;
+
+    font-size: 12px;
+    line-height: 1.4;
+    color: #4000ff;
+
+    margin: 0;
+    padding: 0;
+
+    background: none;
+    border: none;
+    border-radius: 0;
+    white-space: normal;
+}
+
+.memo-content .memo-author-info {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    background-color: #f5f7fb;
+    border-radius: 7px;
+    color: #4678e8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.memo-date {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+}
+
+/* Search */
+
+.memo-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.memo-search select {
+    min-width: 110px;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background-color: #fff;
+    font-size: 14px;
+}
+
+.memo-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.memo-search input:focus,
+.memo-search select:focus {
+    outline: none;
+    border-color: #4678e8;
+}
+
+@media (max-width: 600px) {
+    .memo-search {
+        flex-wrap: wrap;
+    }
+
+    .memo-search select {
+        flex: 1;
+    }
+
+    .memo-search input {
+        flex-basis: 100%;
+        order: 1;
+    }
+
+    .memo-search button,
+    .memo-search .btn {
+        flex: 1;
+        order: 2;
+    }
+}
+
+/* Board Categories */
+
+.board-categories {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e8ef;
+}
+
+.board-categories a {
+    display: inline-block;
+    padding: 12px 18px;
+    color: #888;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.board-categories a:hover {
+    color: #4678e8;
+}
+
+.board-categories a.active {
+    color: #4678e8;
+    border-bottom-color: #4678e8;
+}
+
+@media (max-width: 600px) {
+    .board-categories {
+        gap: 0;
+    }
+
+    .board-categories a {
+        flex: 1;
+        padding: 12px 5px;
+        text-align: center;
+        font-size: 13px;
+    }
+}
+
+/* Pagination */
+
+.pagination {
+    flex-wrap: wrap;
+}
+
+.pagination .disabled {
+    color: #ccc;
+    background-color: #f5f5f5;
+    border-color: #eee;
+    cursor: not-allowed;
+}
+
+.pagination .page-dots {
+    padding: 8px 5px;
+    border: none;
+    background: none;
+}
+
+.memo-comment-count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #999;
+}
+
+.memo-like-count {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #e05252;
+}
+
+.memo-stats {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.memo-comment-count,
+.memo-like-count {
+    margin-top: 0;
+}

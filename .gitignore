@@ -1,0 +1,5 @@
+.venv/
+
+flashmemo.db
+
+_pycache_/

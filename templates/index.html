@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}メモアプリ{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/memo.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="memo-page">
+
+    <!-- memo header -->
+    <header class="memo-header">
+        <div class="memo-logo">
+            <h1>Memo App</h1>
+        </div>
+
+        <a href="/logout" class="btn btn-secondary">
+            ログアウト
+        </a>
+    </header>
+
+    <!-- memo main content -->
+    <main class="memo-container">
+
+        <div class="memo-title-area">
+            <div>
+                <h2>メモ一覧</h2>
+                <p>登録したメモを確認できます。</p>
+            </div>
+
+            <a href="/register" class="btn btn-primary">
+                + 新規登録
+            </a>
+        </div>
+
+        <!-- Board Categories -->
+        <nav class="board-categories">
+
+            <a href="{{ url_for('index', category='all') }}"
+            class="{% if category == 'all' %}active{% endif %}">
+                全体
+            </a>
+
+            <a href="{{ url_for('index', category='notice') }}"
+            class="{% if category == 'notice' %}active{% endif %}">
+                お知らせ
+            </a>
+
+            <a href="{{ url_for('index', category='free') }}"
+            class="{% if category == 'free' %}active{% endif %}">
+                自由
+            </a>
+
+            <a href="{{ url_for('index', category='question') }}"
+            class="{% if category == 'question' %}active{% endif %}">
+                質問
+            </a>
+
+        </nav>
+
+        <!-- Search Form -->
+        <form action="/" method="GET" class="search-form memo-search">
+
+            <input type="hidden" name="category" value="{{ category }}">
+
+            <select name="search_type">
+                <option value="all" {% if search_type == "all" %}selected{% endif %}>
+                    全体
+                </option>
+                <option value="title" {% if search_type == "title" %}selected{% endif %}>
+                    タイトル
+                </option>
+                <option value="body" {% if search_type == "body" %}selected{% endif %}>
+                    内容
+                </option>
+            </select>
+
+            <input
+                type="text"
+                name="q"
+                placeholder="検索キーワード"
+                value="{{ keyword }}"
+            >
+
+            <button type="submit" class="btn btn-primary">検索</button>
+
+            <a href="{{ url_for('index', category=category) }}"
+            class="btn btn-secondary">
+                リセット
+            </a>
+
+        </form>
+
+        <!-- memo count -->
+        <div class="memo-count">
+            全 {{ total_count }} 件のメモ
+        </div>
+
+        {% if memolist|length == 0 %}
+
+            <!-- memo is empty -->
+            <div class="memo-empty">
+            {% if keyword %}
+                <h3>検索結果がありません。</h3>
+                <p>別のキーワードで検索してみてください。</p>
+            {% else %}
+                <h3>メモはありません。</h3>
+                <p>新しいメモを登録してみましょう。</p>
+            {% endif %}
+            </div>
+
+        {% else %}
+
+            <!-- memo list -->
+            <div class="memo-list">
+
+                {% for post in memolist %}
+                <article class="memo-card">
+
+                    <div class="memo-content">
+
+                            <div class="memo-heading">
+                                <h3>
+                                    <a href="/{{ post.id }}">
+                                        {{ post.title }}
+                                    </a>
+                                </h3>
+
+                                <span class="memo-date">
+                                    {{ post.created_at or "日時不明" }}
+                                </span>
+
+                            </div>
+
+                            <p class="memo-author">
+                                作成者: {{ post.userid or "不明" }}
+                            </p>
+
+                            <p class="memo-body">{{ post.body }}</p>
+                            
+                            <div class="memo-stats">
+
+                                <div class="memo-comment-count">
+                                    💬 コメント {{ post.comment_count }} 件
+                                </div>
+
+                                <div class="memo-like-count">
+                                    ♥ いいね {{ post.like_count }} 件
+                                </div>
+
+                            </div>
+                    </div>
+
+                    {% if post.userid == current_user.get_id() %}
+                        <div class="memo-actions">
+                            <a href="/{{ post.id }}/edit" class = "btn btn-edit">
+                                編集
+                            </a>
+                            <a href="/{{ post.id }}/delete" class="btn btn-delete">
+                                削除
+                            </a>
+                        </div>
+
+                    {% elif current_user.get_id() == "admin1" %}
+                        <div class="memo-actions">
+                            <a href="/{{ post.id }}/delete" class="btn btn-delete">
+                                削除
+                            </a>
+                        </div>
+                    {% endif %}
+
+                </article>
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+        
+        {% if total_pages > 1 %}
+        <div class="pagination">
+
+            <!-- first page -->
+            {% if page > 1 %}
+                <a href="{{ url_for('index', page=1, category=category, q=keyword, search_type=search_type) }}">|&lt;</a>
+                <a href="{{ url_for('index', page=page-1, category=category, q=keyword, search_type=search_type) }}">&lt;</a>
+            {% else %}
+                <span class="disabled">|&lt;</span>
+                <span class="disabled">&lt;</span>
+            {% endif %}
+
+            {% if start_page > 1 %}
+                <a href="{{ url_for('index', page=1, category=category, q=keyword, search_type=search_type) }}">1</a>
+            {% endif %}
+
+            {% if start_page > 2 %}
+                <span class="page-dots">...</span>
+            {% endif %}
+
+            {% for p in range(start_page, end_page + 1) %}
+                {% if p == page %}
+                    <span class="active">{{ p }}</span>
+                {% else %}
+                    <a href="{{ url_for('index', page=p, category=category, q=keyword, search_type=search_type) }}">
+                        {{ p }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+
+            {% if end_page < total_pages - 1 %}
+                <span class="page-dots">...</span>
+            {% endif %}
+
+            <!-- last page -->
+            {% if end_page < total_pages %}
+                <a href="{{ url_for('index', page=total_pages, category=category, q=keyword, search_type=search_type) }}">
+                    {{ total_pages }}
+                </a>
+            {% endif %}
+
+            <!-- next / end -->
+            {% if page < total_pages %}
+                <a href="{{ url_for('index', page=page+1, category=category, q=keyword, search_type=search_type) }}">&gt;</a>
+                <a href="{{ url_for('index', page=total_pages, category=category, q=keyword, search_type=search_type) }}">&gt;|</a>
+            {% else %}
+                <span class="disabled">&gt;</span>
+                <span class="disabled">&gt;|</span>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+    </main>
+</div>
+{% endblock %}

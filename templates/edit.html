@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}メモ編集{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/memo-form.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="memo-form-page">
+
+    <div class="memo-form-card">
+
+        <div class="memo-form-header">
+            <h1>メモ編集</h1>
+            <p>登録済みのメモを編集できます。</p>
+        </div>
+
+        <form method="POST">
+            <div class="memo-author-info">
+                作成者: {{ post.userid or "不明" }}
+            </div>
+            <div class="form-group">
+                <label class="form-label">タイトル</label>
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    value="{{ post.title }}"
+                    placeholder="タイトルを入力してください"
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">メモ</label>
+                <textarea
+                    name="body"
+                    class="form-control memo-textarea"
+                    placeholder="メモの内容を入力してください"
+                >{{ post.body }}</textarea>
+            </div>
+
+            <div class="memo-form-actions">
+                <button type="submit" class="btn btn-primary">
+                    変更を保存
+                </button>
+
+                <a href="{{ url_for('detail', id=post.id) }}" class="btn btn-secondary">
+                    キャンセル
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

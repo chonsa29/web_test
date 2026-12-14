@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}メモ削除{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/memo-form.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="memo-form-page">
+
+    <div class="memo-form-card">
+
+        <div class="memo-form-header">
+            <h1>メモ削除</h1>
+            <p>以下のメモを削除してもよろしいですか？</p>
+        </div>
+
+        <div class="memo-delete-content">
+
+            <div class="memo-delete-item">
+                <div class="memo-author-info">
+                    作成者: {{ post.userid or "不明" }}
+                </div>
+                <label class="form-label">タイトル</label>
+                <div class="memo-delete-value">
+                    {{ post.title }}
+                </div>
+            </div>
+
+            <div class="memo-delete-item">
+                <label class="form-label">メモ</label>
+                <div class="memo-delete-value memo-delete-body">
+                    {{ post.body }}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="memo-delete-warning">
+            この操作は取り消すことができません。
+        </div>
+
+        <form method="POST">
+            <div class="memo-form-actions">
+
+                <button type="submit" class="btn btn-delete-confirm">
+                    削除する
+                </button>
+
+                <a href="{{ url_for('detail', id=post.id) }}" class="btn btn-secondary">
+                    キャンセル
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

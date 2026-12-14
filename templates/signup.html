@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}新規登録{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+
+    <div class = "auth-page">
+
+        <div class= "auth-card">
+
+            <h1 class = "auth-title">新規登録</h1>
+
+            {% if error_message %}
+                <div class="message message-error">
+                    {{ error_message }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/signup">
+                
+                <div class="form-group">
+                    <label class="form-label">ID</label>
+                    <input type="text"
+                        name="userid"
+                        class="form-control"
+                        value="{{ userid }}"
+                        placeholder="IDを入力してください。"
+                        >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">パスワード</label>
+                    <input type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="パスワードを入力してください。"
+                        >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">パスワード確認</label>
+                    <input type="password"
+                        name="confirm_password"
+                        class="form-control"
+                        placeholder="パスワードを再度入力してください。"
+                        >
+                </div>
+
+                <div class="auth-buttons">
+                    <button type="submit" class="btn btn-primary">登録</button>
+                    <a href="/login" class="auth-link">ログイン</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+{% endblock %}

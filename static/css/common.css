@@ -1,0 +1,321 @@
+/* ========================================
+   1. base.html
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    background-color: #f5f7fb;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ========================================
+   2. common layout
+======================================== */
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: #888;
+    font-size: 14px;
+}
+
+.card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* ========================================
+   3. table
+======================================== */
+
+.table-wrapper {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.table th {
+    background-color: #f8f9fc;
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.table th,
+.table td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.table tbody tr:hover {
+    background-color: #f8faff;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table .text-left {
+    text-align: left;
+}
+
+/* ========================================
+   4. input form
+======================================== */
+
+.form-container {
+    max-width: 500px;
+    margin: 60px auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 17px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background-color: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    border-color: #4678e8;
+    box-shadow: 0 0 0 3px rgba(70, 120, 232, 0.1);
+}
+
+textarea.form-control {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.form-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* ========================================
+   5. buttons
+======================================== */
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    filter: brightness(0.92);
+}
+
+.btn-primary {
+    background-color: #4678e8;
+    color: #fff;
+}
+
+.btn-success {
+    background-color: #2eaa76;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: #e65b65;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #e9ecf2;
+    color: #555;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* ========================================
+   6. board toolbar
+======================================== */
+
+.board-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-form input {
+    width: 250px;
+}
+
+.table-actions {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* ========================================
+   7. pagination
+======================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 8px 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 14px;
+}
+
+.pagination .active {
+    background-color: #4678e8;
+    color: #fff;
+    border-color: #4678e8;
+}
+
+/* ========================================
+   8. message 
+======================================== */
+
+.message {
+    padding: 13px 16px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.message-success {
+    background-color: #e8f7ef;
+    color: #238354;
+}
+
+.message-error {
+    background-color: #fff0f0;
+    color: #c94343;
+}
+
+.message-info {
+    background-color: #edf3ff;
+    color: #3564b5;
+}
+
+/* ========================================
+   9. mobile responsive
+======================================== */
+
+@media (max-width: 650px) {
+    .container {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .board-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .table th,
+    .table td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .form-container {
+        margin: 30px auto;
+    }
+
+    .table-actions {
+        flex-wrap: wrap;
+    }
+}

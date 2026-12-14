@@ -1,0 +1,389 @@
+/* ========================================
+   Memo App - Form Pages
+======================================== */
+
+.memo-form-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 70px 20px;
+    background-color: #f5f7fb;
+}
+
+.memo-form-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    background-color: #fff;
+    border: 1px solid #e5e8ef;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Form Header */
+
+.memo-form-header {
+    margin-bottom: 35px;
+}
+
+.memo-form-header h1 {
+    font-size: 26px;
+    color: #333;
+    margin: 0 0 10px;
+}
+
+.memo-form-header p {
+    font-size: 14px;
+    color: #888;
+    margin: 0;
+}
+
+/* Form Elements */
+
+.memo-form-card .form-group {
+    margin-bottom: 25px;
+}
+
+.memo-form-card .form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+.memo-form-card .form-control {
+    font-size: 14px;
+}
+
+.memo-textarea {
+    min-height: 220px;
+    line-height: 1.7;
+}
+
+/* Form Buttons */
+
+.memo-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.memo-form-actions .btn {
+    flex: 1;
+    padding: 13px;
+    text-align: center;
+    font-size: 14px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Delete Page */
+
+.memo-delete-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.memo-delete-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.memo-delete-value {
+    padding: 14px 16px;
+    border: 1px solid #e5e8ef;
+    border-radius: 7px;
+    background-color: #f9fafc;
+    color: #555;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.memo-delete-body {
+    min-height: 130px;
+    line-height: 1.7;
+}
+
+.memo-delete-warning {
+    margin-top: 25px;
+    padding: 14px;
+    border-radius: 7px;
+    background-color: #fff4f4;
+    color: #d9534f;
+    font-size: 13px;
+    text-align: center;
+}
+
+.btn-delete-confirm {
+    background-color: #e05252;
+    color: #fff;
+    border: 1px solid #e05252;
+}
+
+.btn-delete-confirm:hover {
+    background-color: #ca4141;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .memo-form-page {
+        padding: 35px 15px;
+    }
+
+    .memo-form-card {
+        padding: 25px 20px;
+    }
+
+    .memo-form-header h1 {
+        font-size: 23px;
+    }
+
+    .memo-form-actions {
+        flex-direction: column;
+    }
+}
+
+
+.memo-detail-body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 150px;
+}
+
+
+/* ========================================
+   Comment Section
+======================================== */
+
+.comment-section {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e5e8ef;
+}
+
+.comment-title {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comment-input {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: #4678e8;
+}
+
+.comment-submit {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.comment-list {
+    margin-top: 30px;
+}
+
+.comment-count {
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+}
+
+.comment-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.comment-author {
+    font-size: 13px;
+    font-weight: 700;
+    color: #4678e8;
+}
+
+.comment-date {
+    font-size: 12px;
+    color: #999;
+}
+
+.comment-body {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-empty {
+    padding: 25px 0;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .comment-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+
+.comment-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.comment-delete-form {
+    margin: 0;
+}
+
+.comment-delete-btn {
+    padding: 5px 10px;
+    border: 1px solid #e5e8ef;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #999;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.comment-delete-btn:hover {
+    border-color: #e05252;
+    color: #e05252;
+}
+
+
+.comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comment-edit-btn {
+    padding: 5px 10px;
+    border: 1px solid #e5e8ef;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #777;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.comment-edit-btn:hover {
+    border-color: #4678e8;
+    color: #4678e8;
+}
+
+.comment-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.comment-error {
+    margin-bottom: 15px;
+    color: #e05252;
+    font-size: 14px;
+}
+
+/* いいね */
+.memo-like-area,
+.comment-like-area {
+    margin-top: 15px;
+}
+
+/* いいねボタン */
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 12px;
+
+    border: 1px solid #e5e8ef;
+    border-radius: 20px;
+
+    background-color: #fff;
+    color: #777;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* いいねボタンにマウスを合わせたとき */
+.like-button:hover {
+    border-color: #e05252;
+    color: #e05252;
+}
+
+/* いいねを押した状態 */
+.like-button.liked {
+    border-color: #e05252;
+    color: #e05252;
+    background-color: #fff5f5;
+}
+
+/* いいねアイコン */
+.like-icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* いいね数 */
+.like-count {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.memo-title-like {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.memo-title-like h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.memo-title-like form {
+    flex-shrink: 0;
+    margin: 0;
+}
